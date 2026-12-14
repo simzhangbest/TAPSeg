@@ -212,7 +212,7 @@ def _img_crop(image_bbox):
     import numpy as np
     from skimage import morphology
 
-    image_bbox = morphology.remove_small_objects(image_bbox.astype(bool), 2500, connectivity=3).astype(int)
+    image_bbox = morphology.remove_small_objects(image_bbox.astype(bool), max_size=2499, connectivity=3).astype(int)
     if image_bbox.sum() > 0:
         x_min = np.nonzero(image_bbox)[0].min() - 32
         x_max = np.nonzero(image_bbox)[0].max() + 32
